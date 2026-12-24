@@ -110,6 +110,8 @@ namespace EyeTrackVRResonite
                 "BrowExpressionRight",
                 "MouthStretchTightenLeft",
                 "MouthStretchTightenRight",
+                "MouthDimpleLeft",
+                "MouthDimpleRight",
                 "MouthClosed",
                 "MouthUpperUp",
                 "MouthLowerDown",
@@ -124,7 +126,20 @@ namespace EyeTrackVRResonite
                 "EyeLidLeft",
                 "EyeLidRight",
                 "EyeSquintLeft",
-                "EyeSquintRight"
+                "EyeSquintRight",
+                "NoseSneer",
+                "TongueX",
+                "TongueY",
+                "TongueOut",
+                "TongueRoll",
+                "LipSuckUpperRight",
+                "LipSuckUpperLeft",
+                "LipSuckLowerRight",
+                "LipSuckLowerLeft",
+                "LipFunnelUpperRight",
+                "LipFunnelUpperLeft",
+                "LipFunnelLowerRight",
+                "LipFunnelLowerLeft,"
             ];
 
             public void CollectDeviceInfos(DataTreeList list)
@@ -149,13 +164,17 @@ namespace EyeTrackVRResonite
                 [
                     MouthParameterGroup.JawPose,
                     MouthParameterGroup.JawOpen,
+                    MouthParameterGroup.TonguePose,
+                    MouthParameterGroup.TongueRoll,
                     MouthParameterGroup.LipRaise,
                     MouthParameterGroup.LipHorizontal,
                     MouthParameterGroup.SmileFrown,
+                    MouthParameterGroup.MouthDimple,
                     MouthParameterGroup.MouthPout,
                     MouthParameterGroup.LipOverturn,
                     MouthParameterGroup.LipStretchTighten,
                     MouthParameterGroup.CheekPuffSuck,
+                    MouthParameterGroup.NoseWrinkle,
                 ]);
             }
 
@@ -270,6 +289,9 @@ namespace EyeTrackVRResonite
                 _mouth.LipLeftStretchTighten = Parameter("MouthStretchTightenLeft");
                 _mouth.LipRightStretchTighten = Parameter("MouthStretchTightenRight");
 
+                _mouth.MouthLeftDimple = Parameter("MouthDimpleLeft");
+                _mouth.MouthRightDimple = Parameter("MouthDimpleRight");
+
                 _mouth.MouthPoutLeft = Parameter("LipPucker");
                 _mouth.MouthPoutRight = Parameter("LipPucker");
 
@@ -285,6 +307,12 @@ namespace EyeTrackVRResonite
                 _mouth.LipLowerRightRaise = Parameter("MouthLowerDown");
 
                 _mouth.LipUpperHorizontal = Parameter("MouthX");
+
+                _mouth.NoseWrinkleLeft = Parameter("NoseSneerLeft");
+                _mouth.NoseWrinkleRight = Parameter("NoseSneerRight");
+
+                _mouth.Tongue = new float3(Parameter("TongueX") * 10, Parameter("TongueY") * 10, Parameter("TongueOut"));
+                _mouth.TongueRoll = Parameter("TongueRoll");
             }
 
             private float Parameter(string key)
