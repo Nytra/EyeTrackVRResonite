@@ -104,42 +104,79 @@ namespace EyeTrackVRResonite
 
             public static HashSet<string> FaceTrackParams =
             [
-                "SmileSadLeft",
-                "SmileSadRight",
-                "BrowExpressionLeft",
-                "BrowExpressionRight",
-                "MouthStretchTightenLeft",
-                "MouthStretchTightenRight",
-                "MouthDimpleLeft",
-                "MouthDimpleRight",
-                "MouthClosed",
-                "MouthUpperUp",
-                "MouthLowerDown",
-                "MouthX",
-                "JawX",
-                "JawOpen",
-                "CheekPuffLeft",
-                "CheekPuffRight",
-                "LipPucker",
-                "LipFunnelUpper",
-                "LipFunnelLower",
-                "EyeLidLeft",
-                "EyeLidRight",
+                "EyeLookOutRight",
+                "EyeLookInRight",
+                "EyeLookUpRight",
+                "EyeLookDownRight",
+                "EyeLookOutLeft",
+                "EyeLookInLeft",
+                "EyeLookUpLeft",
+                "EyeLookDownLeft",
+                "EyeClosedRight",
+                "EyeClosedLeft",
                 "EyeSquintLeft",
                 "EyeSquintRight",
-                "NoseSneer",
-                "TongueX",
-                "TongueY",
-                "TongueOut",
-                "TongueRoll",
-                "LipSuckUpperRight",
+                "EyeWideRight",
+                "EyeWideLeft",
+                "BrowInnerUpRight",
+                "BrowInnerUpLeft",
+                "BrowOuterUpRight",
+                "BrowOuterUpLeft",
+
+
+                "NoseSneerRight",
+                "NoseSneerLeft",
+                "CheekSquintRight",
+                "CheekSquintLeft",
+                "CheekPuffRight",
+                "CheekPuffLeft",
+                "CheekSuckLeft",
+                "CheekSuckRight",
+                "JawOpen",
+                "JawLeft",
+                "JawRight",
+                "JawForward",
                 "LipSuckUpperLeft",
-                "LipSuckLowerRight",
+                "LipSuckUpperRight",
                 "LipSuckLowerLeft",
+                "LipSuckLowerRight",
                 "LipFunnelUpperRight",
                 "LipFunnelUpperLeft",
                 "LipFunnelLowerRight",
-                "LipFunnelLowerLeft,"
+                "LipFunnelLowerLeft",
+                "LipPuckerUpperRight",
+                "LipPuckerUpperLeft",
+                "LipPuckerLowerRight",
+                "LipPuckerLowerLeft",
+                "MouthUpperUpLeft",
+                "MouthUpperUpRight",
+                "MouthLowerDownLeft",
+                "MouthLowerDownRight",
+                "MouthUpperLeft",
+                "MouthLowerLeft",
+                "MouthUpperRight",
+                "MouthLowerRight",
+                "MouthSmileLeft",
+                "MouthSmileRight",
+                "MouthFrownLeft",
+                "MouthClosed",
+                "MouthFrownRight",
+                "MouthStretchLeft",
+                "MouthStretchRight",
+                "MouthDimpleLeft",
+                "MouthDimpleRight",
+                "MouthRaiserUpper",
+                "MouthRaiserLower",
+                "MouthPressLeft",
+                "MouthPressRight",
+                "MouthTightenerLeft",
+                "MouthTightenerRight",
+                "TongueOut",
+                "TongueDown",
+                "TongueUp",
+                "TongueLeft",
+                "TongueRight",
+                "TongueRoll"
             ];
 
             public void CollectDeviceInfos(DataTreeList list)
@@ -233,14 +270,11 @@ namespace EyeTrackVRResonite
                 _eyes.LeftEye.RawPosition = float3.Zero;
                 _eyes.RightEye.RawPosition = float3.Zero;
 
-                var eyeLidLeft = Parameter("EyeLidLeft");
-                var eyeLidRight = Parameter("EyeLidRight");
+                _eyes.LeftEye.Openness = 1 - Parameter("EyeClosedLeft");
+                _eyes.RightEye.Openness = 1 - Parameter("EyeClosedRight");
 
-                _eyes.LeftEye.Openness = MathX.Remap(eyeLidLeft, 0f, 0.75f, 0f, 1f);
-                _eyes.RightEye.Openness = MathX.Remap(eyeLidRight, 0f, 0.75f, 0f, 1f);
-
-                _eyes.LeftEye.Widen = MathX.Remap(eyeLidLeft, 0.75f, 1f, 0f, 1f);
-                _eyes.RightEye.Widen = MathX.Remap(eyeLidRight, 0.75f, 1f, 0f, 1f);
+                _eyes.LeftEye.Widen = Parameter("EyeWideLeft");
+                _eyes.RightEye.Widen = Parameter("EyeWideRight");
 
                 var eyeSquintLeft = Parameter("EyeSquintLeft");
                 var eyeSquintRight = Parameter("EyeSquintRight");
@@ -265,10 +299,10 @@ namespace EyeTrackVRResonite
 
                 CombineEyeData();
 
-                _eyes.LeftEye.InnerBrowVertical = Parameter("BrowExpressionLeft");
-                _eyes.LeftEye.OuterBrowVertical = Parameter("BrowExpressionLeft");
-                _eyes.RightEye.InnerBrowVertical = Parameter("BrowExpressionRight");
-                _eyes.RightEye.OuterBrowVertical = Parameter("BrowExpressionRight");
+                _eyes.LeftEye.InnerBrowVertical = Parameter("BrowInnerUpLeft") - Parameter("BrowInnerDownLeft");
+                _eyes.LeftEye.OuterBrowVertical = Parameter("BrowOuterUpLeft") - Parameter("BrowOuterDownLeft");
+                _eyes.RightEye.InnerBrowVertical = Parameter("BrowInnerUpRight") - Parameter("BrowInnerDownRight");
+                _eyes.RightEye.OuterBrowVertical = Parameter("BrowOuterUpRight") - Parameter("BrowOuterDownRight");
 
                 _eyes.ConvergenceDistance = 0f;
                 _eyes.Timestamp += deltaTime;
@@ -277,14 +311,14 @@ namespace EyeTrackVRResonite
                 _mouth!.IsTracking = _etvr.LastUpdate > DateTime.Now.AddSeconds(-5);
                 _mouth.IsDeviceActive = Engine.Current.InputInterface.VR_Active;
 
-                _mouth.Jaw = new float3(Parameter("JawX"), -Parameter("MouthClosed"), 0);
+                _mouth.Jaw = new float3(Parameter("JawRight") - Parameter("JawLeft"), 0, 0);
                 _mouth.JawOpen = MathX.Clamp01(Parameter("JawOpen") - Parameter("MouthClosed"));
 
-                _mouth.MouthLeftSmileFrown = Parameter("SmileSadLeft");
-                _mouth.MouthRightSmileFrown = Parameter("SmileSadRight");
+                _mouth.MouthLeftSmileFrown = Parameter("MouthCornerPullLeft") - Parameter("MouthFrownLeft");
+                _mouth.MouthRightSmileFrown = Parameter("MouthCornerPullRight") - Parameter("MouthFrownRight");
 
-                _mouth.CheekLeftPuffSuck = Parameter("CheekPuffLeft");
-                _mouth.CheekRightPuffSuck = Parameter("CheekPuffRight");
+                _mouth.CheekLeftPuffSuck = Parameter("CheekPuffLeft") - Parameter("CheekSuckLeft");
+                _mouth.CheekRightPuffSuck = Parameter("CheekPuffRight") - Parameter("CheekSuckRight");
 
                 _mouth.LipLeftStretchTighten = Parameter("MouthStretchTightenLeft");
                 _mouth.LipRightStretchTighten = Parameter("MouthStretchTightenRight");
@@ -292,26 +326,26 @@ namespace EyeTrackVRResonite
                 _mouth.MouthLeftDimple = Parameter("MouthDimpleLeft");
                 _mouth.MouthRightDimple = Parameter("MouthDimpleRight");
 
-                _mouth.MouthPoutLeft = Parameter("LipPucker");
-                _mouth.MouthPoutRight = Parameter("LipPucker");
+                _mouth.MouthPoutLeft = (Parameter("LipPuckerUpperLeft") + Parameter("LipPuckerLowerLeft")) / 2;
+                _mouth.MouthPoutRight = (Parameter("LipPuckerUpperRight") + Parameter("LipPuckerLowerRight")) / 2;
 
-                _mouth.LipTopLeftOverturn = Parameter("LipFunnelUpper");
-                _mouth.LipTopRightOverturn = Parameter("LipFunnelUpper");
-                _mouth.LipBottomLeftOverturn = Parameter("LipFunnelLower");
-                _mouth.LipBottomRightOverturn = Parameter("LipFunnelLower");
+                _mouth.LipTopLeftOverturn = Parameter("LipFunnelUpperLeft");
+                _mouth.LipTopRightOverturn = Parameter("LipFunnelUpperRight");
+                _mouth.LipBottomLeftOverturn = Parameter("LipFunnelLowerLeft");
+                _mouth.LipBottomRightOverturn = Parameter("LipFunnelLowerRight");
 
-                _mouth.LipUpperLeftRaise = Parameter("MouthUpperUp");
-                _mouth.LipUpperRightRaise = Parameter("MouthUpperUp");
+                _mouth.LipUpperLeftRaise = Parameter("MouthUpperUpLeft");
+                _mouth.LipUpperRightRaise = Parameter("MouthUpperUpRight");
 
-                _mouth.LipLowerLeftRaise = Parameter("MouthLowerDown");
-                _mouth.LipLowerRightRaise = Parameter("MouthLowerDown");
+                _mouth.LipLowerLeftRaise = Parameter("MouthLowerDownLeft");
+                _mouth.LipLowerRightRaise = Parameter("MouthLowerDownRight");
 
-                _mouth.LipUpperHorizontal = Parameter("MouthX");
+                _mouth.LipUpperHorizontal = Parameter("MouthUpperLeft") - Parameter("MouthUpperRight");
 
                 _mouth.NoseWrinkleLeft = Parameter("NoseSneerLeft");
                 _mouth.NoseWrinkleRight = Parameter("NoseSneerRight");
 
-                _mouth.Tongue = new float3(Parameter("TongueX") * 10, Parameter("TongueY") * 10, Parameter("TongueOut"));
+                _mouth.Tongue = new float3((Parameter("TongueRight") - Parameter("TongueLeft")) * 10, (Parameter("TongueUp") - Parameter("TongueDown")) * 10, Parameter("TongueOut"));
                 _mouth.TongueRoll = Parameter("TongueRoll");
             }
 
