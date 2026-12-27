@@ -10,8 +10,8 @@ namespace EyeTrackVRResonite
     public class EyeTrackVR : ResoniteMod
     {
         public override string Name => "EyeTrackVRResonite";
-        public override string Author => "PLYSHKA + dfgHiatus + galister + Artefact2 + Nytra";
-        public override string Version => "3.1.0";
+        public override string Author => "PLYSHKA + dfgHiatus + galister + Artefact2 + Nytra + BogTheMudWing";
+        public override string Version => "3.2.0";
         public override string Link => "https://github.com/Nytra/EyeTrackVRResonite";
 
         public override void OnEngineInit()

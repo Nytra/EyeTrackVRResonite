@@ -7,9 +7,9 @@ using System.Runtime.InteropServices;
 [assembly: AssemblyTitle("EyeTrackVRResonite")]
 [assembly: AssemblyDescription("Linux face tracking integration for Resonite via oscavmgr.")]
 [assembly: AssemblyConfiguration("")]
-[assembly: AssemblyCompany("Meister1593 Labs + Hiatus Labs (og) + galister + Artefact2 + Nytra")]
+[assembly: AssemblyCompany("Meister1593 Labs + Hiatus Labs (og) + galister + Artefact2 + Nytra + BogTheMudWing")]
 [assembly: AssemblyProduct("EyeTrackVRResonite")]
-[assembly: AssemblyCopyright("Copyright © 2025")]
+[assembly: AssemblyCopyright("Copyright © 2026")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
 
@@ -31,5 +31,5 @@ using System.Runtime.InteropServices;
 // You can specify all the values or you can default the Build and Revision Numbers
 // by using the '*' as shown below:
 // [assembly: AssemblyVersion("1.0.*")]
-[assembly: AssemblyVersion("3.1.0.0")]
-[assembly: AssemblyFileVersion("3.1.0.0")]
+[assembly: AssemblyVersion("3.2.0.0")]
+[assembly: AssemblyFileVersion("3.2.0.0")]
