@@ -320,8 +320,8 @@ namespace EyeTrackVRResonite
                 _mouth.CheekLeftPuffSuck = Parameter("CheekPuffLeft") - Parameter("CheekSuckLeft");
                 _mouth.CheekRightPuffSuck = Parameter("CheekPuffRight") - Parameter("CheekSuckRight");
 
-                _mouth.LipLeftStretchTighten = Parameter("MouthStretchTightenLeft");
-                _mouth.LipRightStretchTighten = Parameter("MouthStretchTightenRight");
+                _mouth.LipLeftStretchTighten = Parameter("MouthStretchLeft") - Parameter("MouthTightenerLeft");
+                _mouth.LipRightStretchTighten = Parameter("MouthStretchRight") - Parameter("MouthTightenerRight");
 
                 _mouth.MouthLeftDimple = Parameter("MouthDimpleLeft");
                 _mouth.MouthRightDimple = Parameter("MouthDimpleRight");
